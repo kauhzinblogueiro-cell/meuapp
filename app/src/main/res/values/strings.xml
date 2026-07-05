@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">Flash Player</string>
+
+    <string name="tab_games">Jogos</string>
+    <string name="tab_recent">Recentes</string>
+
+    <string name="open_swf">Abrir SWF</string>
+    <string name="open_swf_full">Abrir arquivo SWF do dispositivo</string>
+    <string name="sample_games">Jogos de exemplo</string>
+    <string name="recent_games">Jogados recentemente</string>
+    <string name="empty_recent">Nenhum jogo recente.\nAbra um arquivo SWF para começar.</string>
+
+    <string name="title_settings">Ajustes</string>
+    <string name="menu_settings">Ajustes</string>
+    <string name="menu_about">Sobre</string>
+
+    <string name="settings_playback">Reprodução</string>
+    <string name="settings_fullscreen">Tela cheia</string>
+    <string name="settings_fullscreen_sum">Esconde as barras do sistema durante o jogo</string>
+    <string name="settings_orientation">Orientação</string>
+    <string name="settings_bg">Cor de fundo</string>
+    <string name="settings_keep_screen_on">Manter a tela ligada</string>
+    <string name="settings_keep_screen_on_sum">Impede que a tela apague durante o jogo</string>
+
+    <string name="exit_title">Sair do jogo?</string>
+    <string name="exit_msg">Deseja voltar para a lista de jogos?</string>
+    <string name="action_restart">Reiniciar</string>
+    <string name="action_exit">Sair</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="error_open">Não foi possível abrir o arquivo.</string>
+    <string name="loading">Carregando…</string>
+
+    <string name="about_title">Sobre</string>
+    <string name="about_body">Reprodutor de jogos Flash (SWF) que usa o motor Ruffle (open-source, Rust/WebAssembly) para emular o Flash Player de forma fluida, sem plugins.</string>
+
+    <string-array name="orientation_entries">
+        <item>Automática</item>
+        <item>Retrato</item>
+        <item>Paisagem</item>
+    </string-array>
+    <string-array name="orientation_values">
+        <item>auto</item>
+        <item>portrait</item>
+        <item>landscape</item>
+    </string-array>
+    <string-array name="bg_entries">
+        <item>Branco</item>
+        <item>Preto</item>
+    </string-array>
+    <string-array name="bg_values">
+        <item>white</item>
+        <item>black</item>
+    </string-array>
+</resources>

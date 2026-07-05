@@ -1,0 +1,155 @@
+/* -------------------------------------------------
+   Gamepad Overlay Styles – Glassmorphism + PlayStation Theme
+   ------------------------------------------------- */
+
+/* Root variables for easy tweaking */
+:root {
+    --button-opacity: 0.65;          /* default opacity 65% */
+    --button-size: 60px;              /* base size */
+    --glass-bg: rgba(255, 255, 255, 0.2);
+    --glass-blur: blur(10px);
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Overlay container – fills the whole screen */
+#gamepad-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;     /* allow clicks to pass through unless on a button */
+    z-index: 9999;
+}
+
+/* Generic button styling – glassmorphism */
+.gamepad-button {
+    position: absolute;
+    width: var(--button-size);
+    height: var(--button-size);
+    border-radius: 50%;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 4px 6px var(--shadow-color);
+    opacity: var(--button-opacity);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #fff;
+    font-size: 1.2rem;
+    user-select: none;
+    cursor: pointer;
+    pointer-events: auto;         /* only buttons receive events */
+    transition: transform 0.1s ease, filter 0.2s ease, opacity 0.2s ease;
+}
+
+/* Touch feedback – “press” animation */
+.gamepad-button:active,
+.gamepad-button.pressed {
+    transform: scale(0.92);
+    filter: brightness(1.2);
+}
+
+/* Specific button colors (PlayStation palette) */
+#btn-triangle { background: rgba(0,255,0,0.3); }   /* Green */
+#btn-square   { background: rgba(255,0,255,0.3); }   /* Purple */
+#btn-circle   { background: rgba(255,0,0,0.3); }     /* Red */
+#btn-cross    { background: rgba(0,0,255,0.3); }     /* Blue */
+
+/* Left side – D‑Pad */
+#btn-up    { top: 20%; left: 20%; }
+#btn-down  { top: 45%; left: 20%; }
+#btn-left  { top: 32%; left: 8%; }
+#btn-right { top: 32%; left: 32%; }
+
+/* Left analog stick */
+#analog-left {
+    top: 65%;
+    left: 20%;
+    width: calc(var(--button-size) * 1.2);
+    height: calc(var(--button-size) * 1.2);
+    border-radius: 50%;
+    background: var(--glass-bg);
+}
+
+/* Right side – Action Buttons (diamond layout) */
+#btn-triangle { top: 20%; left: 80%; }
+#btn-square   { top: 35%; left: 72%; }
+#btn-circle   { top: 35%; left: 88%; }
+#btn-cross    { top: 50%; left: 80%; }
+
+/* Right analog stick */
+#analog-right {
+    top: 65%;
+    left: 80%;
+    width: calc(var(--button-size) * 1.2);
+    height: calc(var(--button-size) * 1.2);
+    border-radius: 50%;
+    background: var(--glass-bg);
+}
+
+/* Shoulder buttons L1, L2, R1, R2 */
+#btn-l1 { top: 5%;  left: 15%; width: 80px; height: 30px; border-radius: 8px; }
+#btn-l2 { top: 5%;  left: 5%;  width: 80px; height: 30px; border-radius: 8px; }
+#btn-r1 { top: 5%;  right: 15%; width: 80px; height: 30px; border-radius: 8px; }
+#btn-r2 { top: 5%;  right: 5%;  width: 80px; height: 30px; border-radius: 8px; }
+
+/* Select / Start */
+#btn-select { top: 40%; left: 40%; width: 70px; height: 30px; border-radius: 8px; }
+#btn-start  { top: 40%; right: 40%; width: 70px; height: 30px; border-radius: 8px; }
+
+/* Center logo button – opens config menu */
+#btn-config {
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 70px;
+    border-radius: 12px;
+    background: var(--glass-bg);
+    font-size: 1.8rem;
+}
+
+/* Configuration menu (hidden by default) */
+#gamepad-config {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 320px;
+    padding: 20px;
+    background: rgba(30,30,30,0.85);
+    color: #fff;
+    border-radius: 12px;
+    transform: translate(-50%, -50%);
+    display: none;
+    z-index: 10000;
+    font-family: Arial, sans-serif;
+}
+
+/* Simple sliders */
+#gamepad-config label {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+#gamepad-config input[type=range] {
+    width: 100%;
+}
+
+/* Reset / Save buttons */
+#gamepad-config .cfg-btn {
+    margin-top: 15px;
+    width: 48%;
+    padding: 6px 0;
+    border: none;
+    border-radius: 6px;
+    background: #444;
+    color: #fff;
+    cursor: pointer;
+}
+#gamepad-config .cfg-btn:hover {
+    background: #555;
+}

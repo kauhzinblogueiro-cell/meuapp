@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory app:title="@string/settings_playback">
+
+        <SwitchPreferenceCompat
+            app:key="fullscreen"
+            app:defaultValue="true"
+            app:title="@string/settings_fullscreen"
+            app:summary="@string/settings_fullscreen_sum" />
+
+        <SwitchPreferenceCompat
+            app:key="keep_screen_on"
+            app:defaultValue="true"
+            app:title="@string/settings_keep_screen_on"
+            app:summary="@string/settings_keep_screen_on_sum" />
+
+        <ListPreference
+            app:key="flash_orientation"
+            app:defaultValue="auto"
+            app:title="@string/settings_orientation"
+            app:entries="@array/orientation_entries"
+            app:entryValues="@array/orientation_values"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            app:key="background_color"
+            app:defaultValue="white"
+            app:title="@string/settings_bg"
+            app:entries="@array/bg_entries"
+            app:entryValues="@array/bg_values"
+            app:useSimpleSummaryProvider="true" />
+
+    </PreferenceCategory>
+
+</PreferenceScreen>

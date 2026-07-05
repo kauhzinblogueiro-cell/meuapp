@@ -1,0 +1,132 @@
+<html>
+<head>
+<title>SWF Player</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<link rel="stylesheet" type="text/css" href="loading.css">
+<link rel="stylesheet" type="text/css" href="gamepad.css">
+</head>
+
+<body style="margin:0;">
+
+<script>
+    var player;
+    var my_container;
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+        "autoplay": "auto",
+        "backgroundColor": null,
+        "warnOnUnsupportedContent": false,
+        "contextMenu": false,
+    };
+    window.addEventListener("load", (event) => {
+        const ruffle = window.RufflePlayer.newest();
+        player = ruffle.createPlayer();
+        my_container = document.getElementById("my_container");
+        my_container.appendChild(player);
+        player.style.width = "100%";
+        player.style.height = "100%";
+        player.load("$FLASH_PATH$");
+        player.addEventListener("loadedmetadata", makePlayerCenter);
+        player.addEventListener("loadeddata", onLoadedData);
+        window.addEventListener('resize', makePlayerCenter);
+    });
+    function makePlayerCenter() {
+        if (player == undefined || player.metadata == null) {
+            return;
+        }
+        var playerWidth = player.metadata.width;
+        var playerHeight = player.metadata.height;
+        var screenWidth = document.body.clientWidth;
+        var screenHeight = document.body.clientHeight;
+        var widthScale = screenWidth / playerWidth;
+        var heightScale = screenHeight / playerHeight;
+        var scale = Math.min(widthScale, heightScale);
+        var newWidth = Math.round(playerWidth * scale);
+        var newHeight = Math.round(playerHeight * scale);
+        var newTop = Math.round((screenHeight - newHeight) / 2);
+        var newLeft = Math.round((screenWidth - newWidth) / 2);
+        my_container.style.top = newTop + "px";
+        my_container.style.left = newLeft + "px";
+        my_container.style.width = newWidth + "px";
+        my_container.style.height = newHeight + "px";
+        console.log("set player" + " top:" + newTop + " left:" + newLeft + " width:" + newWidth + " height:" + newHeight);
+    }
+    function onLoadedData() {
+        var my_loading = document.getElementById("my_loading");
+        my_loading.style.display = "none";
+        console.log("onLoadedData " + player.readyState);
+    }
+
+    // Overlay Controls Logic
+    document.getElementById('settings-btn').addEventListener('click', () => {
+        const menu = document.getElementById('settings-menu');
+        menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+    });
+
+    document.getElementById('scale-fit').addEventListener('click', function() {
+        updateScaleMode('fit', this);
+    });
+
+    document.getElementById('scale-stretch').addEventListener('click', function() {
+        updateScaleMode('stretch', this);
+    });
+
+    function updateScaleMode(mode, btn) {
+        document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        if (mode === 'fit') {
+            makePlayerCenter();
+        } else {
+            my_container.style.top = "0px";
+            my_container.style.left = "0px";
+            my_container.style.width = "100%";
+            my_container.style.height = "100%";
+            player.style.width = "100%";
+            player.style.height = "100%";
+        }
+    }
+
+    document.getElementById('volume-slider').addEventListener('input', (e) => {
+        if (player && player.setVolume) {
+            player.setVolume(parseFloat(e.target.value));
+        }
+    });
+
+    document.getElementById('reload-btn').addEventListener('click', () => {
+        location.reload();
+    });
+</script>
+<script src="http://swfplayer.com/assets/core/player.js"></script>
+<script src="gamepad.js"></script>
+
+<div id="my_container" style="position:absolute">
+</div>
+
+<div class="loader" id="my_loading">
+    <svg class="circular" viewBox="25 25 50 50">
+        <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="2" stroke-miterlimit="10" />
+    </svg>
+</div>
+
+<div id="overlay-controls">
+    <button id="settings-btn" title="Settings">⚙</button>
+    <div id="settings-menu">
+        <div class="menu-section">
+            <label>Scaling Mode</label>
+            <div class="menu-btn-group">
+                <button class="menu-btn active" id="scale-fit">Fit</button>
+                <button class="menu-btn" id="scale-stretch">Stretch</button>
+            </div>
+        </div>
+        <div class="menu-section">
+            <label>Volume</label>
+            <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.1" value="1">
+        </div>
+        <button id="reload-btn" class="reload-btn">Reload SWF</button>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- The player loads everything from a virtual host that is fully served
+         from local assets/files via shouldInterceptRequest. Allow cleartext
+         for it so the WebView never complains while resolving those URLs. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">swfplayer.com</domain>
+    </domain-config>
+</network-security-config>
