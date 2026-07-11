@@ -24,7 +24,7 @@ class GameAdapter(
         val name: TextView = view.findViewById(R.id.name)
         init {
             view.setOnClickListener {
-                val pos = bindingAdapterPosition
+                val pos = adapterPosition
                 if (pos != RecyclerView.NO_POSITION) onClick(items[pos])
             }
         }
